@@ -1,0 +1,11 @@
+# Paper sources: never publish
+paper/
+
+# Source material from the old submission page (copied into static/ as needed)
+qualitative_results/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

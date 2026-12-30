@@ -1,0 +1,934 @@
+/* Styles adapted from the Academic Project Page Template
+   (https://github.com/eliahuhorwitz/Academic-project-page-template), CC BY-SA 4.0 */
+
+:root {
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-light: #94a3b8;
+  --background-primary: #ffffff;
+  --background-secondary: #f8fafc;
+  --background-accent: #f1f5f9;
+  --border-color: #e2e8f0;
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --border-radius: 12px;
+  --border-radius-lg: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 16px;
+  background-color: var(--background-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  border-radius: var(--border-radius) !important;
+  font-weight: 600 !important;
+  transition: var(--transition) !important;
+}
+
+.button.is-dark {
+  background: var(--text-primary) !important;
+  border: none !important;
+  color: white !important;
+  box-shadow: var(--shadow-md);
+}
+
+.button.is-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: var(--primary-color) !important;
+}
+
+.button.is-dark:active {
+  transform: translateY(0);
+}
+
+.link-block a {
+  margin: 8px 4px;
+}
+
+/* ---------- Header ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bulma's .hero is a flex column: without this, containers shrink to their content */
+.hero > .container {
+  width: 100%;
+}
+
+.hero.is-light {
+  background: var(--background-secondary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-body {
+  padding: 4rem 1.5rem;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 4rem;
+}
+
+.publication-title {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 2rem !important;
+  line-height: 1.1 !important;
+}
+
+/* Scissors next to the title: blades point right, toward the text */
+.scissors {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.12em;
+  margin-right: 0.15em;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.scissors .blade {
+  transform-box: view-box;
+  transform-origin: 18px 17.4px; /* the screw */
+}
+
+/* index.js adds .is-snipping on load (2 snips) and on hover (1 snip) */
+.scissors.is-snipping .blade-a { animation: snip-a 0.45s ease-in-out var(--snips, 1); }
+.scissors.is-snipping .blade-b { animation: snip-b 0.45s ease-in-out var(--snips, 1); }
+
+@keyframes snip-a {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes snip-b {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scissors .blade { animation: none !important; }
+}
+
+.publication-title:has(+ .publication-subtitle) {
+  margin-bottom: 0.75rem !important;
+}
+
+.publication-subtitle {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.publication-authors {
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.publication-authors a {
+  color: var(--primary-color) !important;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  transition: var(--transition);
+}
+
+.publication-authors a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: var(--gradient-accent);
+  transition: var(--transition);
+}
+
+.publication-authors a:hover::after {
+  width: 100%;
+}
+
+.publication-affiliations {
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.author-block {
+  display: inline-block;
+  margin-right: 0.35rem;
+}
+
+.eql-cntrb {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Section titles ---------- */
+.title.is-3 {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  color: var(--text-primary);
+  margin-bottom: 2rem !important;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.hero.is-light .title {
+  color: var(--text-primary) !important;
+}
+
+.title.is-3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-accent);
+  border-radius: 2px;
+}
+
+/* ---------- Body text ---------- */
+.content.has-text-justified {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+  hyphens: auto;
+}
+
+.content.has-text-justified p:not(:last-child) {
+  margin-bottom: 1.2rem;
+}
+
+/* ---------- Figures ---------- */
+.method-figure {
+  margin: 0 0 2rem;
+}
+
+.method-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background: white;
+  padding: 0.75rem;
+}
+
+/* ---------- Qualitative results ---------- */
+:root {
+  /* Pastel green for the Questioner, pastel orange for the Answerer.
+     --*-ink is a darker shade of the same hue, for text that must stay readable. */
+  --questioner: #8fd1aa;
+  --questioner-ink: #2e7d55;
+  --questioner-bg: #f0faf4;
+  --questioner-border: #cdebd9;
+  --answerer: #f7b98a;
+  --answerer-ink: #b4602a;
+  --answerer-bg: #fff6ee;
+  --answerer-border: #fadfc8;
+}
+
+.section-intro {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Wider than the other sections (they stop at 960px):
+   side panel on the left, dialogue on the right, reasoning below.
+   Both boxes of the first row have the same height: at least the screen height,
+   more only if the side panel needs it (the dialogue never grows the row). */
+.qual {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  grid-template-rows: minmax(clamp(480px, calc(100vh - 2rem), 820px), auto) auto;
+  grid-template-areas:
+    "side dialogue"
+    "reasoning reasoning";
+  gap: 1.25rem 1.5rem;
+  align-items: stretch;
+}
+
+.qual h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.qual-side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0.9rem;
+}
+
+/* Example navigation */
+.qual-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.qual-nav-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.qual-counter {
+  font-weight: 700;
+}
+
+.qual-meta {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.qual-arrow {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--text-primary);
+  color: white;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.qual-arrow:hover {
+  background: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Videos: stacked in the side panel, role label over the top-left corner.
+   They take the space left between the navigation and the scores, centered in it. */
+.qual-videos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.qual-video {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+
+.qual-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  border-radius: var(--border-radius);
+  border: 3px solid;
+  box-shadow: var(--shadow-md);
+}
+
+.qual-video-q video { border-color: var(--questioner); }
+.qual-video-a video { border-color: var(--answerer); }
+
+.qual-video figcaption {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  pointer-events: none;
+}
+
+.role-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: white;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+.role-pill-q { background: var(--questioner); color: #1f5c3e; }
+.role-pill-a { background: var(--answerer); color: #7a3d14; }
+
+/* Panels */
+.qual-side,
+.qual-dialogue,
+.qual > .reasoning {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+}
+
+/* Scores */
+/* Scores sit at the bottom of the side panel */
+.qual-result {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.qual-result h3 {
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.qual-result-scale {
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.scores-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.qual .scores-table th,
+.qual .scores-table td {
+  padding: 0.35rem 0.3rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.scores-table thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.qual .scores-table th:first-child {
+  width: 4.75rem;
+}
+
+.qual .scores-table tbody th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.scores-table tr.row-pred th { color: var(--questioner-ink); }
+.scores-table tr.row-gt th { color: var(--text-secondary); }
+
+.scores-note {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-top: 0.45rem;
+  text-align: center;
+}
+
+/* Dialogue panel: as tall as the screen, the turns scroll inside it */
+.qual-dialogue {
+  grid-area: dialogue;
+  display: flex;
+  flex-direction: column;
+  contain: size; /* its long content must not stretch the row */
+  padding: 0.9rem 1rem 1rem;
+}
+
+.qual-dialogue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.qual-view-note {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+  text-align: left;
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--background-accent);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.segmented button {
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.segmented button.is-active {
+  background: var(--text-primary);
+  color: white;
+}
+
+.chat {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: var(--background-secondary);
+}
+
+/* One grid for the column headers and every turn, so they line up */
+.chat-head,
+.turn {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 0.6rem;
+  align-items: start;
+}
+
+.chat-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  padding: 0.55rem 0.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.chat-head span {
+  padding-bottom: 0.4rem;
+}
+
+.chat-head .head-n {
+  color: var(--text-light);
+  text-align: center;
+}
+
+.chat-head .head-q {
+  color: var(--questioner-ink);
+  border-bottom: 3px solid var(--questioner);
+}
+
+.chat-head .head-a {
+  color: var(--answerer-ink);
+  border-bottom: 3px solid var(--answerer);
+}
+
+.turns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem;
+}
+
+.turn-n {
+  padding-top: 0.55rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.msg {
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.msg-questioner {
+  background: var(--questioner-bg);
+  border-color: var(--questioner-border);
+  border-left: 4px solid var(--questioner);
+}
+
+.msg-answerer {
+  background: var(--answerer-bg);
+  border-color: var(--answerer-border);
+  border-left: 4px solid var(--answerer);
+}
+
+.msg-empty {
+  border: 1px dashed var(--border-color);
+  background: transparent;
+}
+
+/* Role label inside each message: only needed on phones, where the columns stack */
+.msg-who {
+  display: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.1rem;
+}
+
+.msg-questioner .msg-who { color: var(--questioner-ink); }
+.msg-answerer .msg-who { color: var(--answerer-ink); }
+
+.msg-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+}
+
+.qual-loading,
+.qual-error {
+  text-align: center;
+  color: var(--text-secondary);
+  margin: 2rem 1rem;
+}
+
+/* Final reasoning, full width below */
+.qual > .reasoning {
+  grid-area: reasoning;
+  padding: 0.75rem 1.25rem;
+}
+
+.reasoning summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.reasoning p {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+/* Narrower screens: everything in one column, videos side by side */
+@media screen and (max-width: 1023px) {
+  .qual {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "side"
+      "dialogue"
+      "reasoning";
+  }
+
+  .qual-nav {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .qual-nav-label {
+    min-width: 11rem;
+  }
+
+  .qual-videos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .qual-result {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .qual-dialogue {
+    contain: none;
+    height: clamp(420px, 80vh, 760px);
+  }
+}
+
+/* Phones: each turn shows the question, then the answer below it */
+@media screen and (max-width: 640px) {
+  .qual-videos {
+    gap: 0.5rem;
+  }
+
+  .role-pill {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.45rem;
+  }
+
+  .pill-suffix {
+    display: none;
+  }
+
+  .qual-video figcaption {
+    top: 0.35rem;
+    left: 0.35rem;
+  }
+
+  .qual-dialogue {
+    padding: 0.75rem 0.6rem 0.6rem;
+  }
+
+  .chat-head {
+    display: none;
+  }
+
+  .turns {
+    padding: 0.5rem;
+  }
+
+  .turn {
+    grid-template-columns: 1.4rem minmax(0, 1fr);
+    row-gap: 0.35rem;
+  }
+
+  .turn-n {
+    grid-row: span 2;
+  }
+
+  .turn .msg {
+    grid-column: 2;
+  }
+
+  .msg {
+    font-size: 0.9rem;
+  }
+
+  .msg-who {
+    display: block;
+  }
+
+  .msg-empty {
+    display: none;
+  }
+}
+
+/* ---------- Work-in-progress placeholders ---------- */
+.wip-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 160px;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius-lg);
+  background: var(--background-primary);
+  color: var(--text-light);
+}
+
+.hero.is-light .wip-box {
+  background: var(--background-primary);
+}
+
+.wip-box > svg,
+.wip-box > i {
+  font-size: 1.75rem;
+}
+
+.wip-figure {
+  aspect-ratio: 21 / 9;
+  min-height: 0;
+  background: var(--background-secondary);
+}
+
+.wip-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.wip-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: var(--background-accent);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+}
+
+/* ---------- "Coming soon" popup ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  transform: translate(-50%, 1rem);
+  background: var(--text-primary);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.toast.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--background-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 3rem 1.5rem;
+}
+
+.footer .content {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* ---------- Scroll to top ---------- */
+.scroll-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.scroll-to-top:hover {
+  background: var(--primary-hover);
+  transform: translateY(-3px);
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------- Focus ---------- */
+.button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 768px) {
+  .hero-body {
+    padding: 2.5rem 1rem;
+  }
+
+  .teaser .hero-body {
+    padding: 0 1rem 2.5rem;
+  }
+
+  .publication-title {
+    font-size: 2.5rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .publication-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .content.has-text-justified {
+    font-size: 1rem;
+    text-align: left !important;
+  }
+
+  .method-figure img {
+    padding: 0.25rem;
+  }
+
+  .publication-authors,
+  .publication-affiliations {
+    font-size: 1rem !important;
+  }
+
+  .wip-figure {
+    aspect-ratio: 4 / 3;
+  }
+
+  .scroll-to-top {
+    bottom: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .publication-title {
+    font-size: 2rem !important;
+  }
+
+  .link-block a {
+    margin: 4px 2px;
+  }
+}

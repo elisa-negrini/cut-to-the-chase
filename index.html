@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Cut to the Chase: Efficient Context Management for Video-Grounded Dialogue</title>
+  <meta name="description" content="A progressive chunking framework that compresses the conversation history of vision-language models in long, multi-turn video-grounded dialogues.">
+  <meta name="author" content="Michele Lovato Menin, Elisa Negrini, Benedetta Liberatori, Jacopo Staiano, Paolo Rota">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cut to the Chase: Efficient Context Management for Video-Grounded Dialogue">
+  <meta property="og:description" content="A progressive chunking framework that compresses the conversation history of vision-language models in long, multi-turn video-grounded dialogues.">
+  <meta property="og:url" content="https://elisa-negrini.github.io/cut-to-the-chase/">
+
+  <link rel="icon" type="image/svg+xml" href="static/images/scissors.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="static/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <!-- Bump ?v= whenever index.css / index.js change, so browsers drop their cached copy -->
+  <link rel="stylesheet" href="static/css/index.css?v=8">
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js?v=6"></script>
+</head>
+<body>
+
+  <button class="scroll-to-top" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- "Coming soon" popup shown by buttons that have no link yet -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main id="main-content">
+
+  <!-- ===================== HEADER ===================== -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+
+            <h1 class="title is-1 publication-title">
+              <!-- Scissors from Twemoji (CC BY 4.0), split into its two halves so it can "snip" -->
+              <svg class="scissors" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+                <g class="blade blade-a">
+                  <path fill="#DD2E44" d="M16.806 10.675c-.92-2.047-2.003-4.066-3.026-6.26-.028-.068-.051-.138-.082-.206-.064-.142-.137-.277-.208-.413l-.052-.111-.002.003C11.798.698 8.343-.674 5.46.621 2.414 1.988 1.164 5.813 2.67 9.163c1.505 3.351 5.194 4.957 8.24 3.589.106-.047.205-.105.306-.159 1.935.438 1.994 1.877 1.994 1.877s4.618-1.521 3.596-3.795zM4.876 8.173c-.958-2.133-.252-4.527 1.575-5.347 1.826-.822 4.084.242 5.042 2.374.958 2.132.253 4.526-1.573 5.346-1.828.821-4.087-.241-5.044-2.373z"/>
+                  <path fill="#99AAB5" d="M26.978 34.868c1.163-.657 2.187-2.474 1.529-3.638L16.754 10.559c-1.103.496-2.938 2.313-3.544 3.912l13.768 20.397z"/>
+                </g>
+                <g class="blade blade-b">
+                  <path fill="#DD2E44" d="M30.54.62c-2.882-1.295-6.338.077-7.976 3.067l-.003-.003-.053.112c-.071.135-.145.27-.208.412-.03.068-.053.137-.081.206-1.023 2.194-2.107 4.213-3.026 6.26-1.021 2.274 3.597 3.796 3.597 3.796s.059-1.439 1.993-1.877c.102.054.2.111.307.159 3.045 1.368 6.733-.238 8.24-3.589 1.505-3.35.255-7.175-2.79-8.543zm.584 7.553c-.959 2.132-3.216 3.194-5.044 2.373-1.826-.82-2.531-3.214-1.572-5.346.956-2.132 3.214-3.195 5.041-2.374 1.827.82 2.532 3.214 1.575 5.347z"/>
+                  <path fill="#CCD6DD" d="M9.022 34.868c-1.163-.657-2.187-2.474-1.529-3.638l11.753-20.671c1.103.496 2.938 2.313 3.544 3.912L9.022 34.868z"/>
+                </g>
+                <path fill="#99AAB5" d="M19.562 17.396c0 .863-.701 1.562-1.562 1.562-.863 0-1.562-.699-1.562-1.562 0-.863.699-1.562 1.562-1.562.862 0 1.562.699 1.562 1.562z"/>
+              </svg>
+              Cut to the Chase
+            </h1>
+            <p class="publication-subtitle">Efficient Context Management for Video-Grounded Dialogue</p>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Michele Lovato Menin<sup>*</sup>,</span>
+              <span class="author-block">Elisa Negrini<sup>*</sup>,</span>
+              <span class="author-block"><a href="https://benedettaliberatori.github.io/" target="_blank" rel="noopener">Benedetta Liberatori</a>,</span>
+              <span class="author-block"><a href="https://staiano.net/" target="_blank" rel="noopener">Jacopo Staiano</a>,</span>
+              <span class="author-block"><a href="https://paolorota.eu/" target="_blank" rel="noopener">Paolo Rota</a></span>
+            </div>
+
+            <div class="is-size-5 publication-affiliations">
+              <span class="author-block">University of Trento</span>
+            </div>
+            <div class="eql-cntrb"><sup>*</sup>Equal contribution</div>
+
+            <!--
+              Header buttons. While a button has data-coming-soon it shows a
+              "Coming soon" popup. To activate it: remove data-coming-soon and
+              put the real URL in href.
+            -->
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#" data-coming-soon class="button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" data-coming-soon class="button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" data-coming-soon class="button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABSTRACT ===================== -->
+  <section class="section hero is-light" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Deploying vision-language models in prolonged, multi-turn conversations presents a major challenge: as dialogue history accumulates, inference latency and memory overhead scale prohibitively. Further, verbose contexts often hinder reasoning capabilities, exacerbating lost-in-the-middle phenomena where agents fail to access critical information. While prompt compression mitigates these bottlenecks in static tasks, managing context in dynamic dialogues remains an open challenge. To bridge this gap, we propose a progressive chunking framework designed for conversation histories. Our strategy incrementally partitions the interaction history into compressed, immutable memory blocks, thereby bounding inference overhead while preserving the logical continuity of the conversation. The approach further employs a decoupled, privacy-preserving architecture in which the reasoning agent, denied direct visual access, relies solely on the conversational history to solve the task. We evaluate the approach via LLM-based user simulation across objective, closed-form video understanding tasks. Our findings show that dynamic compression acts as a semantic filter: retaining around 50% of the history yields peak reasoning, matching or outperforming the uncompressed baseline even under extreme compression. As a side effect, it implicitly reduces output token volume without sacrificing accuracy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== METHOD ===================== -->
+  <section class="section" id="method">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Method Overview</h2>
+          <figure class="method-figure">
+            <a href="static/images/memory_chunking.png" target="_blank" title="Open full-size figure">
+              <img src="static/images/memory_chunking.png"
+                   alt="Memory states across dialogue turns: the raw history kept by LLMLingua-2 (top) and the compressed history seen by the VLM (bottom), split into sealed and active chunks.">
+            </a>
+          </figure>
+        </div>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>
+              Two decoupled agents talk for several turns under strict context isolation: the
+              <em>Questioner</em> never sees the <em>Answerer</em>'s video, so it must reconstruct that
+              visual evidence through dialogue. As the conversation grows, the Questioner's history
+              <i>H<sub>t</sub></i> is compressed with LLMLingua-2 at a target rate <i>&alpha;</i>,
+              while the most recent message (<i>M</i><sub>recent</sub>, <i>N</i>&nbsp;=&nbsp;1) is kept verbatim.
+            </p>
+            <p>
+              <strong>Progressive chunking.</strong> The history is split into a mutable
+              <em>active chunk</em> and immutable <em>sealed chunks</em>. At every turn, the active chunk
+              is recompressed from its raw text, so the model always sees an up-to-date compressed history.
+              When a new message would push it past the 512-token limit of LLMLingua-2, the active chunk is
+              sealed: it is compressed one last time and never touched again, and the new message starts a
+              fresh active chunk. In the figure, at turn 5 adding A3 (89 tokens) to the 488-token chunk would
+              exceed the limit, so Q1&ndash;Q3 are sealed and A3 opens a new chunk. This keeps the inference
+              cost bounded while preserving the continuity of the conversation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EVALUATION FRAMEWORK ===================== -->
+  <section class="section hero is-light" id="framework">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Evaluation Framework</h2>
+          <figure class="method-figure">
+            <a href="static/images/architecture.png" target="_blank" title="Open full-size figure">
+              <img src="static/images/architecture.png"
+                   alt="Multi-agent dialogue framework: the Questioner and the Answerer each have a vision module and a language module; they talk through a dialogue protocol, while the Questioner's history is compressed before it conditions on it. The output is a set of similarity scores or multiple-choice answers.">
+            </a>
+          </figure>
+        </div>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>
+              We test the compression strategy in a decoupled, multi-agent dialogue that emulates a
+              privacy-preserving setting: the <em>Questioner</em> reasons over the conversation, while the
+              <em>Answerer</em> holds visual evidence that the Questioner cannot access. Each agent has a vision
+              module <i>f</i><sub>V</sub> and a language module <i>f</i><sub>L</sub>, and sees only its own input.
+              We use two video understanding tasks with closed-form answers, so that accuracy can be measured objectively.
+            </p>
+            <p>
+              <strong>Video Similarity</strong> (ConViS-Bench). Each agent receives a different video. The
+              Questioner must probe the Answerer for fine-grained details to rate how similar the two videos
+              are on four concepts: main action, main subjects, location and main objects.
+            </p>
+            <p>
+              <strong>Video MCQA</strong> (NExT-QA, IntentQA). Only the Answerer sees the video. The Questioner
+              receives the temporal and causal questions as text but not their options, so it has to gather
+              evidence through descriptive questions. The options are revealed only at the end.
+            </p>
+            <p>
+              <strong>Dialogue.</strong> For <i>T</i> turns, the Questioner asks targeted questions and the
+              Answerer replies using only its own visual evidence; it sees just the current question, not the
+              dialogue history. The Questioner never reads the raw history <i>H<sub>t</sub></i>: it is routed
+              through the compression module, and the Questioner conditions on the compressed history
+              <i>H&#771;<sub>t</sub></i> at every turn. At the end, it produces the final prediction: the
+              similarity scores or the selected answers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUALITATIVE RESULTS ===================== -->
+  <section class="section" id="qualitative">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Qualitative Results</h2>
+          <p class="section-intro">
+            Concept-based video similarity on ConViS-Bench. Each agent sees only its own video:
+            the <em>Questioner</em> must question the <em>Answerer</em> to compare the two videos,
+            then rate their similarity on four concepts (1&ndash;5).
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Wider than the other sections: side panel (videos + scores) and dialogue side by side -->
+    <div class="qual" id="qual">
+      <aside class="qual-side">
+        <!-- Example navigation -->
+        <div class="qual-nav">
+          <button class="qual-arrow" id="qualPrev" type="button" aria-label="Previous example">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="qual-nav-label">
+            <span class="qual-counter" id="qualCounter">Example 1 / 3</span>
+            <span class="qual-meta" id="qualMeta"></span>
+          </div>
+          <button class="qual-arrow" id="qualNext" type="button" aria-label="Next example">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Each agent's own video -->
+        <div class="qual-videos">
+          <figure class="qual-video qual-video-q">
+            <video id="qualVideoQ" autoplay muted loop playsinline controls preload="auto"></video>
+            <figcaption><span class="role-pill role-pill-q">Questioner<span class="pill-suffix">'s video</span></span></figcaption>
+          </figure>
+          <figure class="qual-video qual-video-a">
+            <video id="qualVideoA" autoplay muted loop playsinline controls preload="auto"></video>
+            <figcaption><span class="role-pill role-pill-a">Answerer<span class="pill-suffix">'s video</span></span></figcaption>
+          </figure>
+        </div>
+
+        <!-- Final prediction -->
+        <div class="qual-result">
+          <h3>Similarity scores <span class="qual-result-scale">(1&ndash;5)</span></h3>
+          <table class="scores-table">
+            <thead id="qualScoresHead"></thead>
+            <tbody id="qualScores"></tbody>
+          </table>
+          <p class="scores-note">Ground truth: average of the human annotators' ratings.</p>
+        </div>
+      </aside>
+
+      <!-- Dialogue: one row per turn, question on the left, answer on the right -->
+      <div class="qual-dialogue">
+        <div class="qual-dialogue-head">
+          <h3>Dialogue</h3>
+          <div class="segmented" role="tablist" aria-label="Dialogue view">
+            <button type="button" role="tab" class="is-active" data-view="original" aria-selected="true">Original</button>
+            <button type="button" role="tab" data-view="compressed" aria-selected="false">Compressed</button>
+          </div>
+          <p class="qual-view-note" id="qualViewNote"></p>
+        </div>
+        <div class="chat" id="qualChat">
+          <p class="qual-loading">Loading examples&hellip;</p>
+        </div>
+      </div>
+
+      <details class="reasoning">
+        <summary>Questioner's final reasoning</summary>
+        <div id="qualReasoning"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== QUANTITATIVE RESULTS ===================== -->
+  <section class="section hero is-light" id="quantitative">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Quantitative Results</h2>
+          <div class="wip-box">
+            <i class="fas fa-table"></i>
+            <span class="wip-tag">Work in progress</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CITATION ===================== -->
+  <section class="section" id="citation">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Citation</h2>
+          <div class="wip-box">
+            <i class="fas fa-quote-right"></i>
+            <span class="wip-tag">Work in progress</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>,
+              which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+              This website is licensed under a <a rel="license noopener" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+              <br>The scissors emoji is from <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

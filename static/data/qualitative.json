@@ -1,0 +1,703 @@
+{
+ "examples": [
+  {
+   "model": "Qwen3-VL-8B",
+   "alpha": "0.4",
+   "questionerVideo": "static/videos/536_000.mp4",
+   "answererVideo": "static/videos/1514_005.mp4",
+   "original": [
+    {
+     "speaker": "questioner",
+     "text": "What is the main action being performed by the person in the video?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "The main action being performed by the person in the video is performing a dumbbell row exercise. Justification: The person is holding a dumbbell in one hand and repeatedly pulling it toward their torso while keeping their back straight and their elbow close to their body. This motion is characteristic of a dumbbell row, which is a common strength training exercise targeting the back and biceps. The person is also standing on a mat on a beach, which is consistent with an outdoor workout setting."
+    },
+    {
+     "speaker": "questioner",
+     "text": "What is the other person’s main action in their video? *(I need to know if their main action matches mine — dumbbell row — or differs in type, duration, or interaction.)* Is the other person using any equipment or objects during their main action? *(To compare object usage — e.g., dumbbell vs. barbell vs. no equipment — and confirm if the object category matches mine.)*"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) The other person’s main action is performing a dumbbell row. 2) Justification: The person is repeatedly pulling a dumbbell toward their torso while keeping their back straight and knees slightly bent, which is the standard form for a dumbbell row exercise. 1) Yes, the other person is using equipment. 2) Justification: The person is clearly holding and using a dumbbell during their main action."
+    },
+    {
+     "speaker": "questioner",
+     "text": "what is the main subject’s framing in your video? full body or body crop? how many main subjects are visible in your video?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) The main subject’s framing is body crop. Justification: The camera captures the woman from the waist up, not including her full legs or feet, indicating a body crop framing. 2) There is one main subject visible in the video. Justification: Only one person, the woman performing the exercise, is the central focus and is consistently visible throughout the video frames."
+    },
+    {
+     "speaker": "questioner",
+     "text": "location video? outdoor or indoor? natural or urban? time of day? weather? visible structures or terrain?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) Outdoor, natural, daytime, clear weather, sandy beach with ocean, yoga mat, distant people in water. 2) Justification: The video shows a wide-open sandy beach with ocean waves, clear blue sky, and natural lighting indicating daytime. No buildings or urban structures are visible. The terrain is sand, and the weather appears clear with no clouds. A yoga mat is on the sand, and people are visible in the water in the background."
+    },
+    {
+     "speaker": "questioner",
+     "text": "objects video quantity category physical properties visibility occlusion material size shape"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) Unknown. 2) The video does not provide any information about the quantity, category, physical properties, visibility, occlusion, material, size, or shape of objects beyond the woman, the exercise mat, and the dumbbell. Therefore, the requested information cannot be determined from the visible content."
+    },
+    {
+     "speaker": "questioner",
+     "text": "any other objects visible besides dumbbell mat sand ocean waves sky?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) No. 2) The visible objects are the dumbbell, the mat, the ocean, and the sky. No other objects are visible in the video."
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell material size shape visible occlusion"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) Unknown. 2) The dumbbell is not clearly visible in the video frames provided. The woman is holding an object in her hand, but it is not identifiable as a dumbbell due to occlusion and lack of clear visual detail. Therefore, its material, size, and shape cannot be determined from the available evidence."
+    },
+    {
+     "speaker": "questioner",
+     "text": "any other objects visible besides dumbbell mat ocean sky?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Unknown. Justification: The video shows a woman exercising on a beach with a dumbbell, a mat, the ocean, and the sky visible. No other objects are clearly visible or identifiable beyond these elements."
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell shape size"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Unknown"
+    },
+    {
+     "speaker": "questioner",
+     "text": "mat shape"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) The woman is performing a dumbbell row exercise. 2) Justification: She is holding a dumbbell in one hand, bending at the waist with her back straight, and pulling the dumbbell toward her torso, which is the typical form for a dumbbell row. Her posture and movement are consistent with this exercise."
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell size"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Unknown. The video does not provide any visible or audible information about the dumbbell's size."
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell material"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Unknown. The video does not provide any visible or audible information about the material of the dumbbell."
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell shape"
+    }
+   ],
+   "compressed": [
+    {
+     "speaker": "questioner",
+     "text": "main action by in video?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "dumbbell row exercise holding dumbbell pulling toward torso keeping back straight elbow close body motion characteristic of dumbbell row common strength training exercise targeting back biceps. standing on mat on beach consistent with outdoor workout setting"
+    },
+    {
+     "speaker": "questioner",
+     "text": "other person main action in? dumbbell type duration interaction. other person using equipment objects during action? dumbbell barbell."
+    },
+    {
+     "speaker": "answerer",
+     "text": "dumbbell row repeatedly pulling dumbbell toward torso keeping back straight knees bent standard using equipment holding using dumbbell during main action."
+    },
+    {
+     "speaker": "questioner",
+     "text": "??"
+    },
+    {
+     "speaker": "answerer",
+     "text": "camera captures woman waist not including full legs feet body crop. one main subject visible in video one person woman central focus visible throughout video frames"
+    },
+    {
+     "speaker": "questioner",
+     "text": "location video outdoor indoor natural urban time of day weather visible structures terrain"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Outdoor natural daytime clear weather sandy beach ocean yoga mat distant people water Justification video shows sandy beach ocean waves clear blue sky natural lighting No buildings urban structures visible terrain sand weather clear no clouds yoga mat sand people visible"
+    },
+    {
+     "speaker": "questioner",
+     "text": "objects physical properties visibility occlusion"
+    },
+    {
+     "speaker": "answerer",
+     "text": "quantity category properties visibility occlusion material size shape beyond woman exercise mat dumbbell requested information content"
+    },
+    {
+     "speaker": "questioner",
+     "text": "objects visible dumbbell mat sand ocean waves?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "visible objects dumbbell mat ocean sky"
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell material"
+    },
+    {
+     "speaker": "answerer",
+     "text": "dumbbell not woman identifiable dumbbell occlusion material size shape"
+    },
+    {
+     "speaker": "questioner",
+     "text": "sky"
+    },
+    {
+     "speaker": "answerer",
+     "text": "woman beach dumbbell mat ocean sky visible No objects visible"
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell shape"
+    },
+    {
+     "speaker": "answerer",
+     "text": ""
+    },
+    {
+     "speaker": "questioner",
+     "text": ""
+    },
+    {
+     "speaker": "answerer",
+     "text": "woman performing dumbbell row exercise Justification holding dumbbell bending waist back straight pulling dumbbell toward torso typical form dumbbell row. posture movement consistent with exercise."
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell size"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Unknown video visible information dumbbell size"
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell material"
+    },
+    {
+     "speaker": "answerer",
+     "text": "visible information material dumbbell."
+    },
+    {
+     "speaker": "questioner",
+     "text": "dumbbell shape"
+    }
+   ],
+   "reasoning": "Main Action: One video shows a woman performing a dumbbell row exercise in a gym, while the other shows someone doing a dumbbell row on a beach. The core action (dumbbell row) is identical, but the context (indoor gym vs. outdoor beach) introduces a significant environmental difference. The execution (posture, equipment, setting) is nearly identical, with only the location changing. (Score: 4).\n\nMain Subjects: Both videos feature a single person as the main subject. In the first video, it’s a woman (waist-up framing). In the second, the subject is also a woman, though only hands are visible. The gender matches, and cardinality is the same (one person). The framing difference (waist-up vs. hands-only) introduces minor variation. (Score: 4).\n\nLocation: One video is set in a gym with equipment, walls, and artificial lighting. The other is on a beach with sand, ocean, and natural lighting. The environments are completely different (indoor vs. outdoor, urban vs. natural). (Score: 1).\n\nMain Objects: The main object in both videos is a dumbbell. The dumbbell’s material, shape, and size are not specified in detail, but both are dumbbells used for the same exercise. The second video also includes a yoga mat and ocean, but these are secondary objects. The dumbbell is the primary object in both. (Score: 5).",
+   "scores": [
+    {
+     "concept": "Main Action",
+     "predicted": 4,
+     "gt": 4.5
+    },
+    {
+     "concept": "Main Subjects",
+     "predicted": 4,
+     "gt": 5.0
+    },
+    {
+     "concept": "Location",
+     "predicted": 1,
+     "gt": 1.0
+    },
+    {
+     "concept": "Main Objects",
+     "predicted": 5,
+     "gt": 4.0
+    }
+   ]
+  },
+  {
+   "model": "Qwen3-VL-8B",
+   "alpha": "0.4",
+   "questionerVideo": "static/videos/30_001.mp4",
+   "answererVideo": "static/videos/19_001.mp4",
+   "original": [
+    {
+     "speaker": "questioner",
+     "text": "What is the main action being performed by the individuals in the video?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) The main action being performed by the individuals in the video is wrestling. 2) Justification: The video shows two individuals in wrestling attire on a red wrestling mat, engaging in physical grappling, takedowns, and pinning maneuvers, which are characteristic actions in wrestling. A referee is also present, overseeing the match, further confirming the context of a wrestling competition."
+    },
+    {
+     "speaker": "questioner",
+     "text": "What is the main subject’s attire like — is it uniformed, casual, or specialized gear? Are there any visible markings, logos, or identifiers on their clothing?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) The main subject’s attire is specialized gear. 2) Justification: The individuals are wearing wrestling singlets, which are standard specialized gear for wrestling. There are no visible markings, logos, or identifiers on their clothing."
+    },
+    {
+     "speaker": "questioner",
+     "text": "location setting? indoor or outdoor? visible structures or terrain?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) Indoor. 2) Justification: The scene shows a red wrestling mat on a wooden floor, surrounded by chairs and spectators seated in rows, typical of an indoor gymnasium or sports hall. There are no natural elements like sky, trees, or open terrain visible, confirming an indoor setting."
+    },
+    {
+     "speaker": "questioner",
+     "text": "lighting conditions weather visible signs text storefronts vehicles"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) Unknown. 2) The video shows an indoor wrestling match with artificial lighting, but no visible signs, text, storefronts, or vehicles are present. The environment is a gymnasium with spectators seated in chairs, and the focus is on the wrestlers and the mat. There is no evidence of weather or external elements like storefronts or vehicles."
+    },
+    {
+     "speaker": "questioner",
+     "text": "wrestlers’ framing full body or cropped?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Full body. Justification: The video frames consistently show the wrestlers from head to toe, including their full bodies on the mat, with no cropping or zooming that excludes parts of their bodies. The camera angle and framing allow the entire form of each wrestler to be visible during the match."
+    },
+    {
+     "speaker": "questioner",
+     "text": "age and gender of the wrestlers?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Unknown. The video does not provide any visible or audible information that allows for determining the age or gender of the wrestlers."
+    },
+    {
+     "speaker": "questioner",
+     "text": "objects quantity category physical properties material size shape visibility occlusion"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) 2 2) Two wrestlers are visible on the mat, engaged in a wrestling match. One is wearing a green singlet, and the other is wearing a white singlet with red accents. Their physical properties include their athletic build and the fact that they are actively grappling. The material of their singlets appears to be a typical wrestling singlet fabric, likely a stretchy, moisture-wicking material. Their sizes are athletic and proportional to each other, suggesting they are of similar weight class. Their shapes are those of wrestlers, with muscular torsos and limbs adapted for grappling. Both are visible throughout the video, with no occlusion from other objects or people."
+    },
+    {
+     "speaker": "questioner",
+     "text": "referee presence framing visibility?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) Yes. 2) The referee is visible in the frame, positioned near the wrestlers, and appears to be actively observing and making calls during the match, indicating their presence is framing the visibility of the action."
+    },
+    {
+     "speaker": "questioner",
+     "text": "any visible text signs storefronts vehicles?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Unknown. The video shows a wrestling match in progress with wrestlers, a referee, and spectators. There are no visible text signs, storefronts, or vehicles in the frame."
+    },
+    {
+     "speaker": "questioner",
+     "text": "duration of wrestling action continuous or instantaneous?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Continuous. Justification: The wrestling action shown spans multiple frames and seconds, with wrestlers actively grappling, rolling, and attempting to pin each other without interruption. The referee is consistently present and observing, and the scene does not show any pauses or resets, indicating a continuous sequence of action. The duration of the clip (7.8 seconds) is not long enough to suggest instantaneous action, which would imply a single, brief moment. The visible motion and ongoing engagement confirm continuous action."
+    },
+    {
+     "speaker": "questioner",
+     "text": "interaction type subject-object subject-subject self?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "1) Self. 2) Justification: The video shows two wrestlers grappling on a mat, with a referee and spectators around. The interaction is between two subjects (wrestlers), which fits the \"subject-subject\" category. There is no clear evidence of a self-interaction (e.g., a wrestler performing a move on themselves) or an object being interacted with (e.g., a prop or equipment). Therefore, the most accurate classification based on visible evidence is \"subject-subject.\""
+    },
+    {
+     "speaker": "questioner",
+     "text": "result change state during wrestling action?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Yes. Justification: The video shows a wrestling match where the wrestlers are actively engaged in grappling. At multiple points, the wrestlers change positions — for example, one wrestler transitions from being on top to being on the bottom, and the referee is seen closely observing and possibly signaling a change in the match state (e.g., scoring or a pin attempt). The dynamic movement and referee’s involvement indicate that the state of the match (e.g., control, scoring, or match outcome) changes during the action."
+    },
+    {
+     "speaker": "questioner",
+     "text": "wrestlers visible full body no cropping camera framing consistent throughout?"
+    }
+   ],
+   "compressed": [
+    {
+     "speaker": "questioner",
+     "text": "main action video?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "wrestling shows two individuals wrestling on red wrestling mat physical grappling takedowns pinning maneuvers referee present context wrestling competition"
+    },
+    {
+     "speaker": "questioner",
+     "text": "uniformed casual specialized gear? visible markings logos identifiers?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "wrestling singlets standard no visible markings logos identifiers"
+    },
+    {
+     "speaker": "questioner",
+     "text": "location setting indoor outdoor structures terrain?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "red wrestling mat on wooden floor by chairs spectators rows no natural elements"
+    },
+    {
+     "speaker": "questioner",
+     "text": "lighting conditions weather signs"
+    },
+    {
+     "speaker": "answerer",
+     "text": "indoor wrestling match with artificial lighting no visible signs gymnasium with spectators chairs focus on wrestlers mat no evidence of weather elements"
+    },
+    {
+     "speaker": "questioner",
+     "text": "wrestlers framing full body cropped"
+    },
+    {
+     "speaker": "answerer",
+     "text": "show wrestlers head to toe full bodies no cropping zooming camera angle framing allow form each wrestler visible during"
+    },
+    {
+     "speaker": "questioner",
+     "text": "age gender wrestlers?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Unknown video information"
+    },
+    {
+     "speaker": "questioner",
+     "text": "objects quantity category physical properties material size shape visibility occlusion"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Two wrestlers visible wrestling match green singlet white singlet red accents properties include athletic build actively grappling typical wrestling singlet fabric stretchy moisture - wicking sizes athletic proportional similar weight class muscular torsos limbs grappling no occlusion"
+    },
+    {
+     "speaker": "questioner",
+     "text": "referee presence framing visibility?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "near observing calls"
+    },
+    {
+     "speaker": "questioner",
+     "text": "visible text signs storefronts vehicles?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "wrestling match with wrestlers referee spectators no"
+    },
+    {
+     "speaker": "questioner",
+     "text": "duration wrestling action continuous instantaneous?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "frames wrestlers grappling rolling without referee present observing pauses resets continuous sequence action duration 7. 8 seconds instantaneous action single brief moment visible motion engagement confirm continuous action"
+    },
+    {
+     "speaker": "questioner",
+     "text": "interaction type subject - object?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Justification video shows two wrestlers grappling on mat referee spectators interaction between two subjects wrestlers fits subject - subject category no clear evidence self - interaction wrestler move or object interacted prop equipment accurate classification subject - subject"
+    },
+    {
+     "speaker": "questioner",
+     "text": "result change state during wrestling action?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "video shows wrestling match wrestlers engaged grappling wrestlers change positions wrestler transitions top to bottom referee signaling change match state scoring pin attempt dynamic movement referee involvement state match control scoring match outcome changes"
+    },
+    {
+     "speaker": "questioner",
+     "text": "wrestlers visible full body no cropping camera framing?"
+    }
+   ],
+   "reasoning": "Main Action: Both videos show wrestling, with grappling, takedowns, and pinning maneuvers. The actions are nearly identical in type and execution, with only minor differences in camera framing and referee presence (Score: 5).\n\nMain Subjects: Both videos feature two wrestlers, full-body visible. Age and gender are unknown in both, but cardinality and framing match exactly (Score: 5).\n\nLocation: Both are indoor wrestling mats with artificial lighting, spectators, and no natural elements. The environment is nearly identical (Score: 5).\n\nMain Objects: Both videos feature wrestling singlets (no visible logos), mats, and no other objects. The singlets are similar in material and design, and the mat is the same type (Score: 5).",
+   "scores": [
+    {
+     "concept": "Main Action",
+     "predicted": 5,
+     "gt": 4.666666666666667
+    },
+    {
+     "concept": "Main Subjects",
+     "predicted": 5,
+     "gt": 3.0
+    },
+    {
+     "concept": "Location",
+     "predicted": 5,
+     "gt": 2.3333333333333335
+    },
+    {
+     "concept": "Main Objects",
+     "predicted": 5,
+     "gt": 4.0
+    }
+   ]
+  },
+  {
+   "model": "Qwen3-VL-4B",
+   "alpha": "0.4",
+   "questionerVideo": "static/videos/3130_000.mp4",
+   "answererVideo": "static/videos/1303_002.mp4",
+   "original": [
+    {
+     "speaker": "questioner",
+     "text": "What is the main action being performed by the two individuals in the video?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "The main action being performed by the two individuals in the video is boxing. Justification: The two individuals are in a boxing ring, wearing boxing gloves and athletic attire, and are actively engaging in combat by throwing punches and moving around the ring. The presence of a referee and the boxing ring itself further confirms that the action is boxing."
+    },
+    {
+     "speaker": "questioner",
+     "text": "What is the specific type of boxing technique or style being used by the individuals? Is the action continuous or interrupted by pauses or counters?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "The specific type of boxing technique or style being used is not identifiable from the visible evidence. The action is continuous, with no clear pauses or counters observed in the provided frames."
+    },
+    {
+     "speaker": "questioner",
+     "text": "what is the gender and age of the main boxer?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "The main boxer is a woman, and her age is unknown. Justification: The boxer is visibly female based on her physical appearance and attire, which is consistent with female boxing. However, no visual or audible cues in the video provide information about her age."
+    },
+    {
+     "speaker": "questioner",
+     "text": "referee’s gender and visible attire?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "The referee is a man wearing a light blue shirt and black pants."
+    },
+    {
+     "speaker": "questioner",
+     "text": "what is the lighting condition in the ring? natural or artificial?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "The lighting condition in the ring is artificial. Justification: The ring is brightly illuminated with overhead lights, typical of indoor sports arenas, and there are no visible natural light sources such as windows or sunlight. The consistent, high-intensity illumination across the ring and the audience area indicates artificial lighting."
+    },
+    {
+     "speaker": "questioner",
+     "text": "visible audience or spectators?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Answer: No visible audience or spectators. Justification: The frames show a boxing ring with two fighters and a referee, but the background is dark and the audience is not clearly visible or discernible. The focus is on the fighters and the ring, with no clear indication of spectators in the immediate vicinity."
+    },
+    {
+     "speaker": "questioner",
+     "text": "ring size or dimensions visible?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "No, ring size or dimensions are not visible. The video shows a boxing match in progress, with the ring ropes and corner posts visible, but no explicit measurements or indicators of the ring's size or dimensions are present."
+    },
+    {
+     "speaker": "questioner",
+     "text": "ring material construction?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "The ring material construction is not visible in the video. The video only shows the boxing ring in use during a match, with the ring ropes and canvas visible, but no information about the material construction of the ring itself is provided. Therefore, the answer is Unknown."
+    },
+    {
+     "speaker": "questioner",
+     "text": "ring canvas color?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "The ring canvas is blue. Justification: The canvas of the boxing ring is visibly blue throughout the video, as seen in multiple frames where the ring floor is clearly visible beneath the boxers and the ropes. The blue color is consistent and unambiguous."
+    },
+    {
+     "speaker": "questioner",
+     "text": "referee position relative to fighters?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "The referee is positioned in the center of the ring, between the two fighters, to monitor the match and ensure rules are followed. Justification: The referee is consistently visible in the center of the ring, positioned between the two fighters, as seen in multiple frames. This central position allows the referee to observe both fighters and intervene if necessary. The referee's proximity to both fighters is evident in the video, as they are always in the middle of the ring, maintaining a clear view of the action."
+    },
+    {
+     "speaker": "questioner",
+     "text": "referee attire visible?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "No, referee attire is not visible. The referee is not clearly seen in the frames provided, and no attire is discernible."
+    },
+    {
+     "speaker": "questioner",
+     "text": "audience presence or absence?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "Answer: Present. Justification: The audience is visible in the background, seated in the stands around the boxing ring, watching the match. Their presence is evident from the crowd of spectators in the arena."
+    },
+    {
+     "speaker": "questioner",
+     "text": "audience seating arrangement?"
+    }
+   ],
+   "compressed": [
+    {
+     "speaker": "questioner",
+     "text": "main action by two individuals in video?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "boxing in boxing ring wearing boxing gloves athletic attire engaging throwing punches. referee boxing ring confirms action boxing."
+    },
+    {
+     "speaker": "questioner",
+     "text": "specific boxing technique? continuous by pauses counters?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "not identifiable continuous no pauses counters."
+    },
+    {
+     "speaker": "questioner",
+     "text": "gender age of main boxer?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "woman unknown female physical appearance attire consistent with no visual cues."
+    },
+    {
+     "speaker": "questioner",
+     "text": "gender visible attire?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "light blue shirt black pants"
+    },
+    {
+     "speaker": "questioner",
+     "text": "lighting condition ring?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "brightly illuminated with overhead lights no visible natural light sources. high - intensity illumination indicates artificial lighting."
+    },
+    {
+     "speaker": "questioner",
+     "text": ""
+    },
+    {
+     "speaker": "answerer",
+     "text": ". frames show boxing ring with two fighters referee background dark audience not visible focus on fighters ring no clear indication spectators."
+    },
+    {
+     "speaker": "questioner",
+     "text": "ring size dimensions visible"
+    },
+    {
+     "speaker": "answerer",
+     "text": "ring size dimensions not visible video shows boxing match ring ropes corner posts visible no explicit measurements size dimensions present"
+    },
+    {
+     "speaker": "questioner",
+     "text": "ring material construction?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "not visible shows boxing ring during match ring ropes canvas visible no information material construction answer Unknown"
+    },
+    {
+     "speaker": "questioner",
+     "text": "ring canvas color?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "blue canvas visibly blue frames ring floor visible beneath boxers ropes blue color consistent unambiguous"
+    },
+    {
+     "speaker": "questioner",
+     "text": "referee position fighters?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "referee positioned center ring between fighters monitor match rules visible center ring central position allows observe fighters intervene proximity evident clear view"
+    },
+    {
+     "speaker": "questioner",
+     "text": "referee attire visible?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "not seen no discernible"
+    },
+    {
+     "speaker": "questioner",
+     "text": "audience presence absence?"
+    },
+    {
+     "speaker": "answerer",
+     "text": "visible background stands around boxing ring watching match evident"
+    },
+    {
+     "speaker": "questioner",
+     "text": "audience seating arrangement?"
+    }
+   ],
+   "reasoning": "Main Action: Both videos show two individuals engaging in a boxing training session. The action involves punching and blocking, with continuous motion and no pauses. The main action is identical (Score: 5).\nMain Subjects: Both videos feature two individuals, one wearing boxing gloves and the other holding pads. The gender of the individuals is not clearly identifiable, but the number and type of subjects match (Score: 5).\nLocation: Both videos are set in indoor training environments with visible boxing equipment on the walls. The lighting and setup are similar, indicating a consistent location type (Score: 5).\nMain Objects: Both videos prominently feature boxing gloves, pads, and training equipment. The objects are consistent in type and function, with minor differences in color or design (Score: 4).",
+   "scores": [
+    {
+     "concept": "Main Action",
+     "predicted": 5,
+     "gt": 3.875
+    },
+    {
+     "concept": "Main Subjects",
+     "predicted": 5,
+     "gt": 2.25
+    },
+    {
+     "concept": "Location",
+     "predicted": 5,
+     "gt": 1.875
+    },
+    {
+     "concept": "Main Objects",
+     "predicted": 4,
+     "gt": 3.25
+    }
+   ]
+  }
+ ]
+}
